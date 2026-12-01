@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   UserCheck
 } from 'lucide-react';
-import { checkBackendHealth } from '@/lib/api';
+import { checkBackendHealth, getBackendUrl } from '@/lib/api';
 
 export const revalidate = 0;
 
@@ -28,44 +28,44 @@ export default async function DashboardPage() {
 
   const quickModules = [
     {
-      title: 'এইচআর ও শিক্ষক-কর্মচারী ব্যবস্থাপনা (HR Module)',
-      desc: 'অন-ডিমান্ড সফটওয়্যার লগইন অ্যাক্টিভেশন, টিচিং ও নন-টিচিং স্টাফ প্রোফাইল ও বেতন শিট।',
-      href: 'http://localhost:5000/admin/hr/staff?tenant=school',
+      title: 'স্টাফ-ফার্স্ট এইচআর, রোল ও অ্যাক্সেস ডিরেক্টরি',
+      desc: 'সকল অ্যাডমিন, সাব-অ্যাডমিন, শিক্ষক ও নন-টিচিং স্টাফদের রোল, পারমিশন এবং লগইন অ্যাক্সেস কন্ট্রোল।',
+      href: getBackendUrl('/admin/hr/staff', 'school'),
       external: true,
-      tag: 'Step 28 Completed',
+      tag: 'Step 30 Staff-First',
+    },
+    {
+      title: 'CR80 মাল্টি-টেমপ্লেট আইডি কার্ড স্টুডিও ও বাল্ক প্রিন্ট',
+      desc: '৪টি কাস্টমাইজেবল ব্র্যান্ড টেমপ্লেট, লাইভ প্রিভিউ এবং A4 (৯-কার্ড) প্রিন্ট জেনারেটর।',
+      href: getBackendUrl('/admin/id-cards', 'school'),
+      external: true,
+      tag: 'Step 29 ID Cards',
     },
     {
       title: 'ফি স্ট্রাকচার ও রিকারিং ডিসকাউন্ট ইঞ্জিন',
       desc: 'ক্লাস-লেভেল ডিফল্ট ফি সেটআপ, ওয়েভার ও অটোমেটিক ইনভয়েস ক্যালকুলেশন।',
-      href: 'http://localhost:5000/admin/accounts/fee-structure?tenant=school',
+      href: getBackendUrl('/admin/accounts/fee-structure', 'school'),
       external: true,
       tag: 'Step 23-24',
     },
     {
       title: 'সুপার অ্যাডমিন টেন্যান্ট সার্চ ও বিলিং',
       desc: 'গ্লোবাল টেন্যান্ট ফিল্টারিং, কোটা ম্যানেজমেন্ট ও অ্যাডমিন পাসওয়ার্ড রিসেট টুল।',
-      href: 'http://localhost:5000/super-admin?tenant=admin',
+      href: getBackendUrl('/super-admin', 'admin'),
       external: true,
       tag: 'Step 26-27',
     },
     {
       title: 'এআই কোয়েশ্চেন ও এক্সাম রেজাল্ট পেপার',
       desc: 'NCTB ও কওমি মাদ্রাসার পাঠ্যক্রম অনুযায়ী অটো প্রশ্নপত্র ও মার্কশিট জেনারেশন।',
-      href: 'http://localhost:5000/ai-generator?tenant=school',
+      href: getBackendUrl('/ai-generator', 'school'),
       external: true,
       tag: 'AI Generator',
     },
     {
-      title: 'বায়োমেট্রিক ও ডিজিটাল অ্যাটেনডেন্স',
-      desc: 'ডিভাইস পাঞ্চ লগ, অটো এসএমএস নোটিফিকেশন ও গেটপাস ভেরিফিকেশন সিস্টেম।',
-      href: 'http://localhost:5000/attendance?tenant=school',
-      external: true,
-      tag: 'Biometric Ready',
-    },
-    {
       title: 'পাবলিক ভেরিফিকেশন ও ডিজিটাল আইডি কার্ড',
       desc: 'কিউআর কোড স্ক্যান করে শিক্ষক ও শিক্ষার্থীর আইডি কার্ড অনলাইন ভেরিফাই করুন।',
-      href: 'http://localhost:5000/verify/staff/VRF-RMSC-TCH-001-9871?tenant=school',
+      href: getBackendUrl('/verify/staff/VRF-RMSC-TCH-001-9871', 'school'),
       external: true,
       tag: 'Tamper-Proof QR',
     },
@@ -89,7 +89,7 @@ export default async function DashboardPage() {
             অ্যাকাউন্ট সুইচ করুন
           </Link>
           <a
-            href="http://localhost:5000/?tenant=school"
+            href={getBackendUrl('/', 'school')}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 shadow-sm transition-all"

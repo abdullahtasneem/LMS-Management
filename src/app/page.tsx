@@ -14,13 +14,14 @@ import {
   Layers
 } from 'lucide-react';
 import { TenantBadge } from '@/components/TenantBadge';
-import { checkBackendHealth, fetchTenants } from '@/lib/api';
+import { checkBackendHealth, fetchTenants, getBackendUrl } from '@/lib/api';
 
 export const revalidate = 0; // Dynamic server component
 
 export default async function HomePage() {
   const health = await checkBackendHealth();
   const tenants = await fetchTenants();
+  const healthUrl = getBackendUrl('/api/v1/health');
 
   const sampleTenants = tenants.length > 0 ? tenants : [
     { id: 'ten-admin', name: 'RizeX Platform Super Administration', subdomain: 'admin', type: 'SCHOOL', status: 'ACTIVE' },
@@ -140,7 +141,7 @@ export default async function HomePage() {
 
           <div className="flex items-center gap-3">
             <a
-              href="http://localhost:5000/api/v1/health"
+              href={healthUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
@@ -190,7 +191,7 @@ export default async function HomePage() {
                 </Link>
 
                 <a
-                  href={`http://localhost:5000/?tenant=${t.subdomain}`}
+                  href={getBackendUrl('/', t.subdomain)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
