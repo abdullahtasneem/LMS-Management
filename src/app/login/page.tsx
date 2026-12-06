@@ -14,7 +14,7 @@ import {
   ExternalLink,
   ShieldCheck
 } from 'lucide-react';
-import { loginUser } from '@/lib/api';
+import { loginUser, getBackendUrl } from '@/lib/api';
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -35,48 +35,48 @@ function LoginForm() {
   const demoAccounts = [
     {
       role: 'Super Admin',
-      identifier: 'superadmin',
-      password: 'password123',
+      identifier: 'superadmin@rizex.io',
+      password: 'admin123',
       tenant: 'admin',
       desc: 'প্ল্যাটফর্মের সর্বময় নিয়ন্ত্রক',
       color: 'bg-purple-50 text-purple-700 border-purple-200',
     },
     {
       role: 'School Admin',
-      identifier: 'admin',
-      password: 'password123',
+      identifier: 'admin@school.rizexems.com',
+      password: 'admin123',
       tenant: 'school',
       desc: 'মডেল স্কুল প্রিন্সিপাল',
       color: 'bg-indigo-50 text-indigo-700 border-indigo-200',
     },
     {
       role: 'College Admin',
-      identifier: 'admin',
-      password: 'password123',
+      identifier: 'admin@college.rizexems.com',
+      password: 'admin123',
       tenant: 'college',
       desc: 'কমার্স কলেজ অ্যাডমিন',
       color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     },
     {
       role: 'Teacher',
-      identifier: 'teacher1',
-      password: 'password123',
+      identifier: 'teacher@school.rizexems.com',
+      password: 'teacher123',
       tenant: 'school',
       desc: 'ক্লাস টিচার ও গ্রেডিং',
       color: 'bg-blue-50 text-blue-700 border-blue-200',
     },
     {
       role: 'Student',
-      identifier: 'student1',
-      password: 'password123',
+      identifier: 'RMSC-2026-0001',
+      password: 'student123',
       tenant: 'school',
       desc: 'শিক্ষার্থী পোর্টাল',
       color: 'bg-amber-50 text-amber-700 border-amber-200',
     },
     {
       role: 'Parent',
-      identifier: 'parent1',
-      password: 'password123',
+      identifier: '01712000001',
+      password: 'guardian123',
       tenant: 'school',
       desc: 'অভিভাবক পোর্টাল',
       color: 'bg-rose-50 text-rose-700 border-rose-200',
@@ -162,7 +162,7 @@ function LoginForm() {
                 Next.js ড্যাশবোর্ডে যান
               </button>
               <a
-                href={`http://localhost:5000/?tenant=${tenant}`}
+                href={getBackendUrl('/', tenant)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold border border-slate-200 transition-all"
@@ -295,7 +295,7 @@ function LoginForm() {
         </div>
 
         <div className="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500">
-          ডিফল্ট পাসওয়ার্ড: <span className="font-mono font-bold text-slate-700">password123</span>
+          ডেমো পাসওয়ার্ড: <span className="font-mono font-bold text-slate-700">admin123 / teacher123 / student123 / guardian123</span>
         </div>
       </div>
     </div>
