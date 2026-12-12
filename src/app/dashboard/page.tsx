@@ -28,46 +28,40 @@ export default async function DashboardPage() {
 
   const quickModules = [
     {
-      title: 'স্টাফ-ফার্স্ট এইচআর, রোল ও অ্যাক্সেস ডিরেক্টরি',
-      desc: 'সকল অ্যাডমিন, সাব-অ্যাডমিন, শিক্ষক ও নন-টিচিং স্টাফদের রোল, পারমিশন এবং লগইন অ্যাক্সেস কন্ট্রোল।',
-      href: getBackendUrl('/admin/hr/staff', 'school'),
-      external: true,
-      tag: 'Step 30 Staff-First',
+      title: 'শিক্ষার্থী ও অ্যাডমিশন (কাস্টম ফিল্ড ও বিলিং)',
+      desc: 'ডায়নামিক এক্সট্রা অ্যাডমিশন ফিল্ড এবং ভর্তির মাস বা বছরের শুরু থেকে বিলিং প্রিভিউ।',
+      href: '/dashboard/students',
+      tag: 'Students & Billing',
     },
     {
-      title: 'CR80 মাল্টি-টেমপ্লেট আইডি কার্ড স্টুডিও ও বাল্ক প্রিন্ট',
-      desc: '৪টি কাস্টমাইজেবল ব্র্যান্ড টেমপ্লেট, লাইভ প্রিভিউ এবং A4 (৯-কার্ড) প্রিন্ট জেনারেটর।',
-      href: getBackendUrl('/admin/id-cards', 'school'),
-      external: true,
-      tag: 'Step 29 ID Cards',
+      title: 'ডায়নামিক এক্সাম গ্রেডিং ও ১-ক্লিক ক্লাস রেজাল্ট',
+      desc: 'মাদ্রাসা (মুমতাজ), স্কুল/কলেজ (A+..F), এবং ইউনিভার্সিটি গ্রেডিং ও এক ক্লিকে ক্লাস রেজাল্ট।',
+      href: '/dashboard/exams',
+      tag: 'Exams & Grading',
     },
     {
-      title: 'ফি স্ট্রাকচার ও রিকারিং ডিসকাউন্ট ইঞ্জিন',
-      desc: 'ক্লাস-লেভেল ডিফল্ট ফি সেটআপ, ওয়েভার ও অটোমেটিক ইনভয়েস ক্যালকুলেশন।',
-      href: getBackendUrl('/admin/accounts/fee-structure', 'school'),
-      external: true,
-      tag: 'Step 23-24',
+      title: 'এইচআর ও স্টাফ পেমেন্ট সিস্টেম',
+      desc: 'স্টাফদের ফুল ও পার্শিয়াল পেমেন্ট এবং সম্পূর্ণ স্থায়ী পেমেন্ট হিস্ট্রি।',
+      href: '/dashboard/hr',
+      tag: 'HR & Payroll',
     },
     {
-      title: 'সুপার অ্যাডমিন টেন্যান্ট সার্চ ও বিলিং',
-      desc: 'গ্লোবাল টেন্যান্ট ফিল্টারিং, কোটা ম্যানেজমেন্ট ও অ্যাডমিন পাসওয়ার্ড রিসেট টুল।',
-      href: getBackendUrl('/super-admin', 'admin'),
-      external: true,
-      tag: 'Step 26-27',
+      title: 'ছুটির আবেদন ও অ্যাক্টিভ QR গেট পাস',
+      desc: 'নির্ধারিত ঘণ্টার নিচে অটো গেট পাস, বেশি হলে অ্যাপ্রুভাল এবং অ্যাক্টিভ QR কোড।',
+      href: '/dashboard/gatepass',
+      tag: 'Leave & Gate Pass',
     },
     {
-      title: 'এআই কোয়েশ্চেন ও এক্সাম রেজাল্ট পেপার',
-      desc: 'NCTB ও কওমি মাদ্রাসার পাঠ্যক্রম অনুযায়ী অটো প্রশ্নপত্র ও মার্কশিট জেনারেশন।',
-      href: getBackendUrl('/ai-generator', 'school'),
-      external: true,
-      tag: 'AI Generator',
+      title: 'কন্ট্রোল সেন্টার ও ডায়নামিক পলিসি',
+      desc: 'হিজরি/বাংলা/ইংরেজি একাডেমিক ইয়ার, এন্ট্রি/লেট টাইম এবং ইনস্টিটিউট মেনু ফিল্টারিং।',
+      href: '/dashboard/settings',
+      tag: 'Control Center',
     },
     {
-      title: 'পাবলিক ভেরিফিকেশন ও ডিজিটাল আইডি কার্ড',
-      desc: 'কিউআর কোড স্ক্যান করে শিক্ষক ও শিক্ষার্থীর আইডি কার্ড অনলাইন ভেরিফাই করুন।',
-      href: getBackendUrl('/verify/staff/VRF-RMSC-TCH-001-9871', 'school'),
-      external: true,
-      tag: 'Tamper-Proof QR',
+      title: 'ফুল প্রোফাইল ও অ্যাকাউন্ট সেকশন',
+      desc: 'প্রোফাইলের সম্পূর্ণ ডাটা দেখা এবং নিজের অ্যাকাউন্টের তথ্য আপডেট করা।',
+      href: '/dashboard/profile',
+      tag: 'Profile',
     },
   ];
 
@@ -132,11 +126,9 @@ export default async function DashboardPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {quickModules.map((mod, idx) => (
-            <a
+            <Link
               key={idx}
               href={mod.href}
-              target="_blank"
-              rel="noreferrer"
               className="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between"
             >
               <div className="space-y-2.5">
@@ -155,10 +147,10 @@ export default async function DashboardPage() {
               </div>
 
               <div className="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-indigo-600">
-                <span>মডিউল চালু করুন</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>মডিউল ওপেন করুন</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
